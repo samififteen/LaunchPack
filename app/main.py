@@ -50,6 +50,7 @@ logger = logging.getLogger("launchpack")
 
 APP_DIR = Path(__file__).resolve().parent
 TEMPLATES_DIR = APP_DIR / "templates"
+STATIC_DIR = APP_DIR / "static"
 
 IMAGE_EXTENSIONS = {
     "image/png": "png",
@@ -265,6 +266,32 @@ def create_app(
     @app.get("/healthz")
     async def healthz() -> dict[str, str]:
         return {"status": "ok"}
+
+    def static_file(name: str, media_type: str) -> Response:
+        path = STATIC_DIR / name
+        if not path.is_file():
+            return Response(status_code=404)
+        return Response(
+            content=path.read_bytes(),
+            media_type=media_type,
+            headers={"Cache-Control": "public, max-age=86400"},
+        )
+
+    @app.get("/favicon.svg", include_in_schema=False)
+    async def favicon_svg() -> Response:
+        return static_file("favicon.svg", "image/svg+xml")
+
+    @app.get("/favicon.ico", include_in_schema=False)
+    async def favicon_ico() -> Response:
+        return static_file("favicon.ico", "image/x-icon")
+
+    @app.get("/favicon-32.png", include_in_schema=False)
+    async def favicon_png() -> Response:
+        return static_file("favicon-32.png", "image/png")
+
+    @app.get("/apple-touch-icon.png", include_in_schema=False)
+    async def apple_touch_icon() -> Response:
+        return static_file("apple-touch-icon.png", "image/png")
 
     @app.get("/", response_class=HTMLResponse)
     async def landing(request: Request) -> HTMLResponse:
