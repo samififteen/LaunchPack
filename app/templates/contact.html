@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Contact | LaunchPack{% endblock %}
+
+{% block content %}
+<article class="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-16">
+  <header class="border-b border-line pb-6">
+    <p class="eyebrow text-blue">Support / Contact</p>
+    <h1 class="display mt-3 text-4xl text-ink sm:text-6xl">Contact</h1>
+    <p class="mt-4 max-w-xl text-base leading-relaxed text-ink/65">Questions, refund requests, or a pack that needs a hand? Send us a message.</p>
+  </header>
+
+  <div class="mt-8 overflow-hidden rounded-[2px] border border-line bg-white">
+    <div class="border-b border-line bg-ink px-5 py-3 text-white sm:px-7">
+      <p class="eyebrow text-sky">Direct line</p>
+    </div>
+    <div class="p-5 sm:p-7">
+      {% if contact_email %}
+      <p class="text-xs uppercase tracking-wide text-ink/45">Email</p>
+      <p class="mt-2 break-all text-xl font-semibold tracking-[-0.02em] sm:text-2xl"><a href="mailto:{{ contact_email }}" class="link-underline text-blue hover:text-ink">{{ contact_email }}</a></p>
+      {% else %}
+      <p class="text-[15px] leading-relaxed text-ink/65">No contact email is configured yet. The site operator can set <span class="mono text-xs">CONTACT_EMAIL</span> on the server to show a real inbox here.</p>
+      {% endif %}
+
+      <div class="mt-7 border-t border-line pt-5">
+        <p class="eyebrow text-blue">Helpful details to include</p>
+        <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink/65 marker:text-blue">
+          <li>Your order ID, shown on your pack page (starts with <span class="mono text-xs">ord_</span>).</li>
+          <li>Your Dodo Payments payment ID or receipt, for payment or refund questions.</li>
+          <li>Your pack link or product URL.</li>
+          <li>A short note about what happened.</li>
+        </ul>
+      </div>
+
+      <div class="mt-7 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-5 text-sm font-medium">
+        <a href="/refunds" class="link-underline text-blue hover:text-ink">Refund policy</a>
+        <a href="/privacy" class="link-underline text-blue hover:text-ink">Privacy policy</a>
+      </div>
+    </div>
+  </div>
+
+  <p class="mt-4 text-xs leading-relaxed text-ink/45">For payment problems, Dodo Payments support is also available at <a href="mailto:support@dodopayments.com" class="link-underline hover:text-blue">support@dodopayments.com</a>.</p>
+</article>
+{% endblock %}

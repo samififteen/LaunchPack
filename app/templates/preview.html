@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Free preview — {{ preview.facts.name }} | LaunchPack{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden bg-blue text-white">
+  <div class="pointer-events-none absolute inset-0 bg-grid opacity-35" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-5xl px-5 pb-12 pt-10 sm:px-8 sm:pb-16 sm:pt-14">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-4">
+      <p class="flex flex-wrap items-center gap-2.5 text-xs">
+        <span class="rounded-[2px] bg-white px-2.5 py-1 font-semibold text-blue">Free preview</span>
+        <span class="mono truncate text-[10px] uppercase tracking-[0.12em] text-sky">{{ preview.host }}</span>
+      </p>
+      <p class="mono text-[10px] uppercase tracking-[0.12em] text-white/45">Step 1 of 2</p>
+    </div>
+
+    <h1 class="display mt-7 break-words text-4xl text-white sm:text-6xl lg:text-7xl">{{ preview.facts.name }}</h1>
+    <a href="{{ preview.url }}" target="_blank" rel="noopener noreferrer nofollow" class="mono link-underline mt-4 inline-block max-w-full break-all text-xs text-sky transition hover:text-white">{{ preview.url }}</a>
+
+    <div class="mt-8 rounded-[2px] bg-white p-5 text-ink shadow-[0_18px_60px_rgba(6,9,26,0.22)] sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p class="eyebrow text-blue">Generated tagline</p>
+        <p class="mono text-[10px] uppercase tracking-[0.1em] text-ink/40">{{ preview.tagline|length }} characters</p>
+      </div>
+      <p class="display mt-2 text-3xl leading-tight text-ink sm:text-4xl" id="preview-tagline">{{ preview.tagline }}</p>
+      <p class="mono mt-4 text-[10px] uppercase tracking-[0.1em] text-ink/40">Built from the text on your page</p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-ice">
+  <div class="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
+    {% if pack_url %}
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-line bg-paper px-4 py-3 text-sm">
+      <span class="font-medium">You already unlocked this pack.</span>
+      <a href="{{ pack_url }}" class="mono link-underline text-[11px] font-semibold uppercase tracking-[0.1em] text-blue">Open your pack &#8594;</a>
+    </div>
+    {% endif %}
+
+    <div class="relative mt-2 overflow-hidden rounded-[2px] border border-line bg-white">
+      <div class="flex items-center justify-between border-b border-line bg-ink px-4 py-3 text-white">
+        <span class="mono text-[10px] uppercase tracking-[0.14em] text-sky">Locked / full pack</span>
+        <span class="mono text-[10px] uppercase tracking-[0.14em] text-white/45">7 sections</span>
+      </div>
+
+      <div class="locked-blur min-h-[620px] space-y-5 bg-white p-5 sm:min-h-[660px] sm:p-7" aria-hidden="true">
+        <div class="flex items-center justify-between">
+          <div class="h-3 w-28 rounded-[2px] bg-ink"></div>
+          <div class="h-3 w-16 rounded-[2px] bg-electric"></div>
+        </div>
+        <div class="rounded-[2px] border border-line bg-mist p-4">
+          <div class="h-5 w-11/12 rounded-[2px] bg-ink/80"></div>
+          <div class="mt-3 h-5 w-4/5 rounded-[2px] bg-ink/70"></div>
+          <div class="mt-3 h-5 w-2/3 rounded-[2px] bg-ink/50"></div>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div class="rounded-[2px] border border-line bg-white p-3"><div class="h-24 rounded-[2px] bg-sky/60"></div><div class="mt-3 h-3 w-3/4 rounded-[2px] bg-ink/60"></div></div>
+          <div class="rounded-[2px] border border-line bg-white p-3"><div class="h-24 rounded-[2px] bg-electric/25"></div><div class="mt-3 h-3 w-2/3 rounded-[2px] bg-ink/60"></div></div>
+          <div class="rounded-[2px] border border-line bg-white p-3"><div class="h-24 rounded-[2px] bg-paper"></div><div class="mt-3 h-3 w-4/5 rounded-[2px] bg-ink/60"></div></div>
+        </div>
+        <div class="space-y-3 rounded-[2px] border border-line bg-mist p-4">
+          <div class="h-4 w-2/3 rounded-[2px] bg-ink/70"></div>
+          <div class="h-4 w-full rounded-[2px] bg-ink/10"></div>
+          <div class="h-4 w-11/12 rounded-[2px] bg-ink/10"></div>
+          <div class="h-4 w-3/4 rounded-[2px] bg-ink/10"></div>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="h-32 rounded-[2px] border border-line bg-mist"></div>
+          <div class="h-32 rounded-[2px] border border-line bg-electric/15"></div>
+        </div>
+        <div class="h-20 rounded-[2px] border border-line bg-mist"></div>
+      </div>
+
+      <div class="absolute inset-0 flex items-center justify-center bg-ice/70 p-4 sm:p-6">
+        <div class="w-full max-w-md rounded-[2px] border border-line bg-white p-5 shadow-[0_20px_50px_rgba(6,9,26,0.18)] sm:p-6">
+          <div class="flex items-center gap-3">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] bg-blue">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5 text-white" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25V10.5H6a2.25 2.25 0 0 0-2.25 2.25v6.75A2.25 2.25 0 0 0 6 21.75h12a2.25 2.25 0 0 0 2.25-2.25v-6.75A2.25 2.25 0 0 0 18 10.5h-.75V6.75A5.25 5.25 0 0 0 12 1.5Zm3 9V6.75a3 3 0 1 0-6 0V10.5h6Z" clip-rule="evenodd"/></svg>
+            </span>
+            <div class="min-w-0">
+              <p class="eyebrow text-blue">Step 2 of 2</p>
+              <h2 class="display mt-1 text-3xl leading-none text-ink">Unlock the full pack</h2>
+            </div>
+          </div>
+
+          <ul class="mono mt-5 grid grid-cols-1 gap-x-4 gap-y-1.5 border-y border-line py-3 text-[10px] uppercase leading-relaxed tracking-[0.06em] text-ink/60 sm:grid-cols-2">
+            <li>/ Five taglines</li>
+            <li>/ Three descriptions</li>
+            <li>/ Logo and colours</li>
+            <li>/ Screenshot</li>
+            <li>/ Categories and tags</li>
+            <li>/ Maker's first comment</li>
+            <li>/ Submission checklist</li>
+            <li>/ ZIP download</li>
+          </ul>
+
+          <form method="post" action="/preview/{{ preview.id }}/checkout" class="mt-5">
+            <button type="submit" class="btn btn-primary w-full text-base">Unlock full pack &mdash; {{ price_display }} one time</button>
+          </form>
+          <p class="mt-3 text-xs leading-relaxed text-ink/50">Secure hosted checkout by Dodo Payments. You get a private link to your pack.</p>
+          {% if error %}
+          <p role="alert" class="mt-3 rounded-[2px] border border-red-300 bg-red-50 px-3 py-2 text-sm leading-relaxed text-red-900">{{ error }}</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-5 text-center text-xs leading-relaxed text-ink/45">The preview read your public page once. Screenshot and brand lookup run only after payment.</p>
+  </div>
+</section>
+{% endblock %}

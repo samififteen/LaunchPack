@@ -1,0 +1,544 @@
+{% extends "base.html" %}
+{% block title %}LaunchPack — launch-directory copy from one URL{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden bg-blue text-white">
+  <div class="pointer-events-none absolute inset-0 bg-grid opacity-45" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -right-24 top-8 h-80 w-80 rounded-full bg-electric/40 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-sky/20 blur-3xl" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-5xl px-5 pb-16 pt-14 text-center sm:px-8 sm:pb-20 sm:pt-20">
+    <p class="eyebrow text-sky">For indie founders / launch directory kit</p>
+    <h1 class="display mx-auto mt-5 max-w-4xl text-[2.7rem] leading-[0.98] text-white sm:text-6xl lg:text-[4.9rem]">Your launch pack, ready before you post.</h1>
+    <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">Paste your product URL. We read your public page and turn it into the copy and assets you need for launch directories.</p>
+
+    <form method="post" action="/preview" class="mx-auto mt-9 flex max-w-2xl flex-col gap-2 rounded-[2px] bg-white p-2 text-left shadow-[0_18px_60px_rgba(6,9,26,0.22)] sm:flex-row">
+      <label for="url" class="sr-only">Your product URL</label>
+      <input id="url" name="url" type="url" required inputmode="url" autocomplete="url" placeholder="https://yourproduct.com" class="min-w-0 flex-1 rounded-[2px] bg-white px-4 py-3.5 text-base text-ink outline-none placeholder:text-ink/35">
+      <button type="submit" class="btn btn-primary w-full text-[15px] sm:w-auto">Get free preview <span aria-hidden="true">&#8594;</span></button>
+    </form>
+    {% if error %}
+    <div role="alert" class="mx-auto mt-4 max-w-2xl rounded-[2px] border border-red-300 bg-red-50 px-4 py-3 text-left text-sm leading-relaxed text-red-900"><span class="font-semibold">Error:</span> {{ error }}</div>
+    {% endif %}
+
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-white/75">
+      <span class="rounded-[2px] border border-white/25 bg-white/10 px-2.5 py-1 text-xs font-semibold tracking-wide">$8 one time</span>
+      <span>Free preview</span>
+      <span class="text-white/30" aria-hidden="true">/</span>
+      <span>No sign-up</span>
+      <span class="text-white/30" aria-hidden="true">/</span>
+      <span>Private link + ZIP</span>
+    </div>
+    <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/55">One scrape shows your product name and one tagline. The rest stays blurred until you unlock it.</p>
+    <p class="eyebrow mt-10 text-white/45">Scroll to explore the 3D launch pad <span aria-hidden="true">&#8595;</span></p>
+  </div>
+</section>
+
+<section id="launchpad" class="relative isolate h-[72vh] min-h-[540px] overflow-hidden bg-ink text-white" aria-label="LaunchPad 3D">
+  <canvas id="launch-scene" class="absolute inset-0 block h-full w-full cursor-grab touch-pan-y" aria-label="Interactive 3D voxel rocket on a launch pad"></canvas>
+  <div class="pointer-events-none absolute inset-0 bg-dots opacity-20" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-ink via-ink/80 to-transparent" aria-hidden="true"></div>
+
+  <div class="pointer-events-none relative z-10 mx-auto flex h-full max-w-6xl flex-col justify-between px-5 py-7 sm:px-8 sm:py-9">
+    <div class="flex items-start justify-between gap-4">
+      <p class="mono text-[10px] uppercase tracking-[0.16em] text-sky">Live 3D / drag to orbit</p>
+      <p id="scene-status" class="mono text-[10px] uppercase tracking-[0.16em] text-white/45">Loading 3D&hellip;</p>
+    </div>
+    <div class="grid gap-6 sm:grid-cols-12 sm:items-end">
+      <div class="sm:col-span-7">
+        <p class="eyebrow text-sky">LaunchPad 3D</p>
+        <h2 class="display mt-3 text-4xl leading-[0.96] text-white sm:text-6xl">Your launch pad,<br>in 3D.</h2>
+      </div>
+      <div class="sm:col-span-5">
+        <p class="text-sm leading-relaxed text-white/65">Drag to orbit the pad. One URL goes in, and a full launch kit comes out: copy, brand, screenshot and a checklist.</p>
+        <div class="mono mt-5 grid grid-cols-4 border-t border-white/15 pt-3 text-[9px] uppercase tracking-[0.1em] text-white/45 sm:text-[10px]">
+          <span class="text-sky">01 Read</span>
+          <span>02 Package</span>
+          <span>03 Launch</span>
+          <span>04 Ship</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="border-t border-line bg-ice">
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+    <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+      <div>
+        <p class="eyebrow text-blue">01 / How it works</p>
+        <h2 class="display mt-3 text-4xl text-ink sm:text-6xl">Three steps, one page.</h2>
+      </div>
+      <p class="mono text-[10px] uppercase tracking-[0.12em] text-ink/45">Read once / pay once / ship</p>
+    </div>
+
+    <div class="mt-10 grid gap-4 md:grid-cols-3">
+      <div class="rounded-[2px] border border-line bg-white p-6 sm:p-7">
+        <span class="display block text-4xl text-blue">01</span>
+        <h3 class="mt-5 text-xl font-semibold tracking-[-0.02em]">Paste your URL</h3>
+        <p class="mt-2 text-[15px] leading-relaxed text-ink/65">We read your public product page once and show your product name and one tagline for free.</p>
+      </div>
+      <div class="rounded-[2px] border border-line bg-white p-6 sm:p-7">
+        <span class="display block text-4xl text-blue">02</span>
+        <h3 class="mt-5 text-xl font-semibold tracking-[-0.02em]">Unlock for {{ price_display }}</h3>
+        <p class="mt-2 text-[15px] leading-relaxed text-ink/65">Pay once through Dodo Payments hosted checkout. No account and no subscription.</p>
+      </div>
+      <div class="rounded-[2px] border border-line bg-white p-6 sm:p-7">
+        <span class="display block text-4xl text-blue">03</span>
+        <h3 class="mt-5 text-xl font-semibold tracking-[-0.02em]">Get your pack</h3>
+        <p class="mt-2 text-[15px] leading-relaxed text-ink/65">After payment we build the full pack and give you a private link with copy buttons and a ZIP download.</p>
+      </div>
+    </div>
+
+    <dl class="mt-10 grid gap-px overflow-hidden rounded-[2px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+      <div class="bg-white p-5">
+        <dt class="eyebrow text-blue">01</dt>
+        <dd class="mt-2 text-sm font-medium leading-snug">Five taglines, each under 60 characters</dd>
+      </div>
+      <div class="bg-white p-5">
+        <dt class="eyebrow text-blue">02</dt>
+        <dd class="mt-2 text-sm font-medium leading-snug">Three descriptions: 50, 150 and 500 characters</dd>
+      </div>
+      <div class="bg-white p-5">
+        <dt class="eyebrow text-blue">03</dt>
+        <dd class="mt-2 text-sm font-medium leading-snug">Logo, brand colours and a screenshot from your site</dd>
+      </div>
+      <div class="bg-white p-5">
+        <dt class="eyebrow text-blue">04</dt>
+        <dd class="mt-2 text-sm font-medium leading-snug">Suggested categories, tags and a maker's first comment</dd>
+      </div>
+      <div class="bg-white p-5">
+        <dt class="eyebrow text-blue">05</dt>
+        <dd class="mt-2 text-sm font-medium leading-snug">A submission checklist read from directories.json</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section id="sample" class="border-t border-line bg-white">
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+    <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+      <div>
+        <p class="eyebrow text-blue">02 / Sample pack</p>
+        <h2 class="display mt-3 text-4xl text-ink sm:text-6xl">A pack, up close.</h2>
+      </div>
+      <p class="max-w-xs text-xs leading-relaxed text-ink/50">Fictional example. Your pack uses only text from your own site.</p>
+    </div>
+
+    <div class="mt-9 overflow-hidden rounded-[2px] border border-line bg-mist">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-ink px-5 py-4 text-white sm:px-7">
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span class="text-xl font-semibold tracking-[-0.03em]">Acme Notes</span>
+          <span class="mono text-[10px] uppercase tracking-[0.12em] text-white/50">Sample pack / fictional product</span>
+        </div>
+        <span class="mono rounded-[2px] border border-white/25 px-2 py-1 text-[10px] uppercase tracking-[0.12em] text-sky">Not a real product</span>
+      </div>
+
+      <div class="grid lg:grid-cols-2">
+        <div class="border-b border-line p-5 sm:p-7 lg:border-b-0 lg:border-r">
+          <p class="eyebrow text-blue">Taglines / under 60 characters</p>
+          <ul class="mt-4 divide-y divide-line border-y border-line">
+            <li class="flex items-baseline gap-3 py-3 text-sm font-medium sm:text-base"><span class="mono text-[10px] text-ink/40">01</span>Notes that ship with your launch</li>
+            <li class="flex items-baseline gap-3 py-3 text-sm font-medium sm:text-base"><span class="mono text-[10px] text-ink/40">02</span>One calm place for launch notes</li>
+            <li class="flex items-baseline gap-3 py-3 text-sm font-medium sm:text-base"><span class="mono text-[10px] text-ink/40">03</span>Turn messy notes into launch day</li>
+          </ul>
+
+          <p class="eyebrow mt-7 text-blue">Short description / max 50 characters</p>
+          <p class="mt-3 rounded-[2px] border border-line bg-white px-4 py-3 text-sm">Launch notes and tasks in one calm place.</p>
+
+          <p class="eyebrow mt-7 text-blue">Maker's first comment</p>
+          <p class="mt-3 border-l-2 border-electric bg-white py-3 pl-4 pr-3 text-sm leading-relaxed">Hi, I'm the maker of Acme Notes. Acme Notes keeps launch notes and tasks in one place. Ask me anything in the comments.</p>
+        </div>
+
+        <div class="p-5 sm:p-7">
+          <p class="eyebrow text-blue">Brand colours</p>
+          <div class="mt-4 flex flex-wrap gap-4">
+            <div class="w-20">
+              <span class="block h-14 w-full rounded-[2px] border border-line bg-[#f97316]"></span>
+              <span class="mono mt-1.5 block text-[10px]">#f97316</span>
+            </div>
+            <div class="w-20">
+              <span class="block h-14 w-full rounded-[2px] border border-line bg-[#0f172a]"></span>
+              <span class="mono mt-1.5 block text-[10px]">#0f172a</span>
+            </div>
+            <div class="w-20">
+              <span class="block h-14 w-full rounded-[2px] border border-line bg-[#f8fafc]"></span>
+              <span class="mono mt-1.5 block text-[10px]">#f8fafc</span>
+            </div>
+          </div>
+
+          <p class="eyebrow mt-7 text-blue">Suggested tags</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="rounded-[2px] border border-line bg-paper px-2.5 py-1 text-xs font-medium">notes</span>
+            <span class="rounded-[2px] border border-line bg-paper px-2.5 py-1 text-xs font-medium">tasks</span>
+            <span class="rounded-[2px] border border-line bg-paper px-2.5 py-1 text-xs font-medium">launch</span>
+            <span class="rounded-[2px] border border-line bg-paper px-2.5 py-1 text-xs font-medium">makers</span>
+          </div>
+
+          <p class="eyebrow mt-7 text-blue">Submission checklist</p>
+          <ol class="mt-3 space-y-2.5">
+            <li class="flex items-start gap-3 text-sm">
+              <span class="mono mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border border-line bg-white text-[10px] font-medium">1</span>
+              <span>Open the submission page</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm">
+              <span class="mono mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border border-line bg-white text-[10px] font-medium">2</span>
+              <span>Paste one tagline and the matching description</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm">
+              <span class="mono mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border border-line bg-white text-[10px] font-medium">3</span>
+              <span>Add the maker's first comment and submit</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-start justify-between gap-4 border-t border-line bg-white px-5 py-5 sm:flex-row sm:items-center sm:px-7">
+        <p class="max-w-xl text-sm leading-relaxed text-ink/65">Your pack also includes a screenshot, logo and palette from your site, a 150 and 500 character description, categories and tags, and the checklist from your configured directories.</p>
+        <a href="/" class="btn btn-primary shrink-0 text-sm">Get my free preview <span aria-hidden="true">&#8594;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module">
+(function () {
+  var canvas = document.getElementById("launch-scene");
+  var stage = document.getElementById("launchpad");
+  var statusEl = document.getElementById("scene-status");
+  if (!canvas || !stage) return;
+
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function setStatus(text) {
+    if (statusEl) statusEl.textContent = text;
+  }
+
+  import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js")
+    .then(function (THREE) { start(THREE); })
+    .catch(function () { setStatus("3D view unavailable offline"); });
+
+  function start(THREE) {
+    var renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
+    } catch (error) {
+      setStatus("3D view needs WebGL");
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+
+    var scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x06091a);
+    scene.fog = new THREE.Fog(0x06091a, 17, 44);
+
+    var camera = new THREE.PerspectiveCamera(36, 1, 0.1, 140);
+    camera.position.set(0, 5.4, 16.5);
+    camera.lookAt(0, 2.9, 0);
+
+    scene.add(new THREE.HemisphereLight(0xa9bcff, 0x06091a, 1.7));
+    var keyLight = new THREE.DirectionalLight(0xffffff, 2.7);
+    keyLight.position.set(7, 12, 9);
+    scene.add(keyLight);
+    var rimLight = new THREE.DirectionalLight(0x3d55ff, 3.0);
+    rimLight.position.set(-9, 5, -7);
+    scene.add(rimLight);
+    var padLight = new THREE.PointLight(0x5b74ff, 25, 14);
+    padLight.position.set(0, 1.2, 2);
+    scene.add(padLight);
+
+    var mat = {
+      white: new THREE.MeshStandardMaterial({ color: 0xeef0f7, roughness: 0.72, metalness: 0.04 }),
+      sky: new THREE.MeshStandardMaterial({ color: 0xa9bcff, roughness: 0.68, metalness: 0.05 }),
+      blue: new THREE.MeshStandardMaterial({ color: 0x2438ff, roughness: 0.62, metalness: 0.08, emissive: 0x0a1650, emissiveIntensity: 0.6 }),
+      royal: new THREE.MeshStandardMaterial({ color: 0x0a22ae, roughness: 0.75, metalness: 0.05 }),
+      navy: new THREE.MeshStandardMaterial({ color: 0x111b47, roughness: 0.82, metalness: 0.08 }),
+      dark: new THREE.MeshStandardMaterial({ color: 0x0a102a, roughness: 0.9, metalness: 0.05 }),
+      amber: new THREE.MeshStandardMaterial({ color: 0xffcb6b, emissive: 0xffa82e, emissiveIntensity: 1.2, roughness: 0.5 }),
+      dot: new THREE.MeshBasicMaterial({ color: 0x1c2e78 }),
+      dotBright: new THREE.MeshBasicMaterial({ color: 0x4f67ff })
+    };
+
+    var unitBox = new THREE.BoxGeometry(1, 1, 1);
+    var voxelGeo = new THREE.BoxGeometry(0.46, 0.46, 0.46);
+
+    function box(parent, x, y, z, sx, sy, sz, material) {
+      var mesh = new THREE.Mesh(unitBox, material);
+      mesh.position.set(x, y, z);
+      mesh.scale.set(sx, sy, sz);
+      parent.add(mesh);
+      return mesh;
+    }
+
+    // Dot-matrix floor
+    var floorGroup = new THREE.Group();
+    scene.add(floorGroup);
+    var tileGeo = new THREE.BoxGeometry(0.15, 0.05, 0.15);
+    var dimPositions = [];
+    var brightPositions = [];
+    for (var ix = -17; ix <= 17; ix++) {
+      for (var iz = -13; iz <= 8; iz++) {
+        var fx = ix * 1.15;
+        var fz = iz * 1.15 - 1.0;
+        var dist = Math.hypot(fx, fz);
+        if (dist > 21) continue;
+        if ((ix * 7 + iz * 13) % 11 === 0 && dist < 16) brightPositions.push([fx, fz]);
+        else dimPositions.push([fx, fz]);
+      }
+    }
+    function addTiles(list, material) {
+      var mesh = new THREE.InstancedMesh(tileGeo, material, list.length);
+      var dummy = new THREE.Object3D();
+      for (var i = 0; i < list.length; i++) {
+        dummy.position.set(list[i][0], -0.08, list[i][1]);
+        dummy.updateMatrix();
+        mesh.setMatrixAt(i, dummy.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+      floorGroup.add(mesh);
+      return mesh;
+    }
+    addTiles(dimPositions, mat.dot);
+    addTiles(brightPositions, mat.dotBright);
+
+    var ring1 = new THREE.Mesh(
+      new THREE.RingGeometry(3.7, 3.78, 72),
+      new THREE.MeshBasicMaterial({ color: 0x4d63ff, transparent: true, opacity: 0.55, side: THREE.DoubleSide })
+    );
+    ring1.rotation.x = -Math.PI / 2;
+    ring1.position.y = 0.02;
+    scene.add(ring1);
+
+    var ring2 = new THREE.Mesh(
+      new THREE.RingGeometry(5.4, 5.46, 72),
+      new THREE.MeshBasicMaterial({ color: 0xa9bcff, transparent: true, opacity: 0.22, side: THREE.DoubleSide })
+    );
+    ring2.rotation.x = -Math.PI / 2;
+    ring2.position.y = 0.02;
+    scene.add(ring2);
+
+    var world = new THREE.Group();
+    scene.add(world);
+
+    // Launch pad
+    var pad = new THREE.Group();
+    world.add(pad);
+    box(pad, 0, 0.14, 0, 5.8, 0.26, 5.8, mat.dark);
+    box(pad, 0, 0.42, 0, 4.6, 0.32, 4.6, mat.navy);
+    box(pad, 0, 0.74, 0, 3.2, 0.32, 3.2, mat.royal);
+    box(pad, 0, 1.02, 0, 2.2, 0.24, 2.2, mat.blue);
+    [-1, 1].forEach(function (sx) {
+      [-1, 1].forEach(function (sz) {
+        box(pad, sx * 2.55, 0.66, sz * 2.55, 0.32, 0.78, 0.32, mat.navy);
+        box(pad, sx * 2.55, 1.1, sz * 2.55, 0.2, 0.16, 0.2, mat.amber);
+      });
+    });
+
+    // Launch tower
+    var towerX = -3.6;
+    var towerZ = -0.5;
+    for (var ti = 0; ti < 9; ti++) {
+      var towerMat = ti % 3 === 0 ? mat.blue : (ti % 3 === 1 ? mat.sky : mat.navy);
+      box(world, towerX, 0.3 + ti * 0.46, towerZ, 0.42, 0.4, 0.42, towerMat);
+    }
+    box(world, towerX + 0.7, 3.62, towerZ, 1.15, 0.18, 0.2, mat.sky);
+    box(world, towerX + 1.3, 3.3, towerZ, 0.18, 0.6, 0.2, mat.sky);
+    box(world, towerX, 4.6, towerZ, 0.18, 0.18, 0.18, mat.amber);
+
+    // Voxel rocket
+    var rocket = new THREE.Group();
+    rocket.position.set(0, 2.4, 0);
+    world.add(rocket);
+    var radii = [2.1, 2.1, 2.1, 2.1, 2.05, 1.9, 1.55, 1.15, 0.65];
+    for (var layer = 0; layer < radii.length; layer++) {
+      var radius = radii[layer];
+      for (var x = -2; x <= 2; x++) {
+        for (var z = -2; z <= 2; z++) {
+          if (Math.sqrt(x * x + z * z) > radius) continue;
+          var bodyMat = mat.white;
+          if (layer === 8) bodyMat = mat.sky;
+          else if (layer >= 6) bodyMat = mat.blue;
+          else if (layer === 3) bodyMat = mat.sky;
+          else if (layer === 0) bodyMat = mat.navy;
+          var cube = new THREE.Mesh(voxelGeo, bodyMat);
+          cube.position.set(x * 0.5, layer * 0.5, z * 0.5);
+          rocket.add(cube);
+        }
+      }
+    }
+    box(rocket, 0, 2.0, 0.78, 0.86, 0.34, 0.06, mat.blue);
+    box(rocket, 0, 2.0, 0.83, 0.52, 0.16, 0.04, mat.sky);
+    [-1, 1].forEach(function (side) {
+      [[side * 1.42, 0.02, 0], [side * 1.42, 0.5, 0], [side * 1.9, 0.02, 0], [side * 1.42, 0.5, 0.48], [side * 1.42, 0.5, -0.48]].forEach(function (p) {
+        var fin = new THREE.Mesh(voxelGeo, mat.sky);
+        fin.position.set(p[0], p[1], p[2]);
+        rocket.add(fin);
+      });
+    });
+    [-0.5, 0.5].forEach(function (ex) {
+      [-0.5, 0.5].forEach(function (ez) {
+        box(rocket, ex, -0.35, ez, 0.34, 0.34, 0.34, mat.navy);
+      });
+    });
+
+    // Engine flame
+    var flame = new THREE.Group();
+    flame.position.y = -0.75;
+    rocket.add(flame);
+    var flameOuter = new THREE.MeshBasicMaterial({ color: 0x6f86ff, transparent: true, opacity: 0.72 });
+    var flameCore = new THREE.MeshBasicMaterial({ color: 0xa9bcff, transparent: true, opacity: 0.92 });
+    var flameWarm = new THREE.MeshBasicMaterial({ color: 0xffcb6b, transparent: true, opacity: 0.88 });
+    box(flame, 0, -0.2, 0, 0.7, 0.5, 0.7, flameOuter);
+    box(flame, 0, -0.7, 0, 0.5, 0.6, 0.5, flameCore);
+    box(flame, 0, -1.15, 0, 0.28, 0.45, 0.28, flameWarm);
+    box(flame, 0.38, -0.35, 0.1, 0.2, 0.4, 0.2, flameCore);
+    box(flame, -0.38, -0.3, -0.1, 0.2, 0.35, 0.2, flameCore);
+
+    // Floating pack cards
+    function createPackCard(x, y, z, rotY, scale) {
+      var group = new THREE.Group();
+      group.position.set(x, y, z);
+      group.rotation.y = rotY;
+      group.scale.setScalar(scale);
+      box(group, 0, 0, 0, 2.0, 1.35, 0.1, mat.white);
+      box(group, 0, 0.52, 0.06, 1.72, 0.12, 0.03, mat.blue);
+      box(group, -0.51, 0.15, 0.06, 0.62, 0.3, 0.03, mat.sky);
+      box(group, 0.45, 0.22, 0.06, 0.76, 0.08, 0.03, mat.navy);
+      box(group, 0.45, 0.05, 0.06, 0.76, 0.08, 0.03, mat.sky);
+      box(group, -0.38, -0.37, 0.06, 0.98, 0.08, 0.03, mat.sky);
+      box(group, 0.32, -0.37, 0.06, 0.42, 0.18, 0.03, mat.blue);
+      group.userData.baseY = y;
+      return group;
+    }
+    var cards = [
+      createPackCard(-4.9, 4.9, 0.2, 0.42, 0.95),
+      createPackCard(4.8, 4.3, 0.4, -0.46, 1.0),
+      createPackCard(3.8, 6.5, -1.1, -0.3, 0.72),
+      createPackCard(-4.2, 6.6, -1.5, 0.35, 0.6)
+    ];
+    cards.forEach(function (card) { world.add(card); });
+
+    // Distant stars
+    var starGeo = new THREE.BufferGeometry();
+    var starCount = 260;
+    var starPositions = new Float32Array(starCount * 3);
+    for (var si = 0; si < starCount; si++) {
+      var angle = Math.random() * Math.PI * 2;
+      var r = 11 + Math.random() * 14;
+      starPositions[si * 3] = Math.cos(angle) * r;
+      starPositions[si * 3 + 1] = 2 + Math.random() * 12;
+      starPositions[si * 3 + 2] = Math.sin(angle) * r - 4;
+    }
+    starGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+    var stars = new THREE.Points(
+      starGeo,
+      new THREE.PointsMaterial({ color: 0x8ea2ff, size: 0.085, transparent: true, opacity: 0.7, sizeAttenuation: true })
+    );
+    scene.add(stars);
+
+    // Pointer drag to orbit
+    var targetSpin = 0.2;
+    var currentSpin = 0.2;
+    var dragging = false;
+    var lastX = 0;
+    var pointerId = null;
+
+    canvas.addEventListener("pointerdown", function (event) {
+      dragging = true;
+      lastX = event.clientX;
+      pointerId = event.pointerId;
+      try { canvas.setPointerCapture(pointerId); } catch (error) {}
+      canvas.classList.add("cursor-grabbing");
+      canvas.classList.remove("cursor-grab");
+    });
+    canvas.addEventListener("pointermove", function (event) {
+      if (!dragging) return;
+      var dx = event.clientX - lastX;
+      lastX = event.clientX;
+      targetSpin += dx * 0.008;
+      targetSpin = Math.max(-1.25, Math.min(1.25, targetSpin));
+    });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      if (pointerId !== null) {
+        try { canvas.releasePointerCapture(pointerId); } catch (error) {}
+      }
+      pointerId = null;
+      canvas.classList.remove("cursor-grabbing");
+      canvas.classList.add("cursor-grab");
+    }
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+    canvas.addEventListener("webglcontextlost", function (event) {
+      event.preventDefault();
+      setStatus("3D view paused");
+    });
+
+    function resize() {
+      var rect = stage.getBoundingClientRect();
+      var width = Math.max(1, Math.floor(rect.width));
+      var height = Math.max(1, Math.floor(rect.height));
+      renderer.setSize(width, height, false);
+      var aspect = width / height;
+      camera.aspect = aspect;
+      camera.position.set(0, 5.4, aspect < 0.9 ? 25.5 : (aspect < 1.4 ? 19.5 : 16.5));
+      camera.lookAt(0, 2.9, 0);
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(resize).observe(stage);
+    }
+
+    var visible = true;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { visible = entry.isIntersecting; });
+      }, { threshold: 0.01 }).observe(stage);
+    }
+
+    var clock = new THREE.Clock();
+    var elapsed = 0;
+
+    function frame() {
+      requestAnimationFrame(frame);
+      if (!visible) return;
+      var delta = Math.min(clock.getDelta(), 0.05);
+      if (!reducedMotion) elapsed += delta;
+      var t = elapsed;
+
+      if (!reducedMotion && !dragging) {
+        var desired = 0.2 + Math.sin(t * 0.28) * 0.22;
+        targetSpin += (desired - targetSpin) * 0.02;
+      }
+      currentSpin += (targetSpin - currentSpin) * 0.08;
+      world.rotation.y = currentSpin;
+
+      rocket.position.y = 2.4 + Math.sin(t * 1.4) * 0.14;
+      rocket.rotation.z = Math.sin(t * 0.9) * 0.025;
+      flame.scale.y = 0.9 + Math.sin(t * 15) * 0.1;
+      flame.rotation.y = t * 1.8;
+
+      cards.forEach(function (card, index) {
+        card.position.y = card.userData.baseY + Math.sin(t * 1.1 + index * 1.7) * 0.18;
+        card.rotation.z = Math.sin(t * 0.7 + index) * 0.04;
+      });
+
+      ring1.material.opacity = 0.4 + Math.sin(t * 1.6) * 0.15;
+      stars.rotation.y = t * 0.01;
+      renderer.render(scene, camera);
+    }
+
+    setStatus("Drag to orbit");
+    frame();
+  }
+})();
+</script>
+{% endblock %}

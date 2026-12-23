@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Terms of service | LaunchPack{% endblock %}
+
+{% block content %}
+<article class="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-16">
+  <header class="border-b border-line pb-6">
+    <p class="eyebrow text-blue">Legal / Terms</p>
+    <h1 class="display mt-3 text-4xl text-ink sm:text-6xl">Terms of service</h1>
+    <p class="mt-3 text-xs leading-relaxed text-ink/45">Last updated: 23 December 2026</p>
+  </header>
+
+  <div class="mt-8 space-y-8 text-[15px] leading-relaxed text-ink/70 sm:text-base">
+    <section>
+      <h2 class="text-lg font-semibold text-ink">The service</h2>
+      <p class="mt-2">LaunchPack turns a public product page into launch-directory submission copy, brand assets, a screenshot and a checklist. You can see a free preview before you pay. The full pack costs {{ price_display }} as a one-time payment shown at checkout.</p>
+    </section>
+    <section>
+      <h2 class="text-lg font-semibold text-ink">Payment</h2>
+      <p class="mt-2">Payments are processed by Dodo Payments, which acts as the merchant of record. Your payment is confirmed by a Dodo Payments webhook, not by the browser redirect. The full pack is delivered through a private link after confirmation.</p>
+    </section>
+    <section>
+      <h2 class="text-lg font-semibold text-ink">Your responsibilities</h2>
+      <ul class="mt-2 list-disc space-y-1 pl-5 marker:text-blue">
+        <li>Submit only public pages that you own or have permission to use.</li>
+        <li>Do not submit private, internal, illegal, harmful or deceptive pages.</li>
+        <li>Review all generated copy before you submit it anywhere. Generated copy can contain mistakes or leave out details.</li>
+        <li>Keep your pack link private. Anyone with the link can view the pack.</li>
+      </ul>
+    </section>
+    <section>
+      <h2 class="text-lg font-semibold text-ink">What we do not promise</h2>
+      <p class="mt-2">We do not run or control any launch directory. We do not promise that a directory will accept your submission, that a listing will go live, or that you will get traffic or sales. Directories can change their rules, prices and forms at any time.</p>
+    </section>
+    <section>
+      <h2 class="text-lg font-semibold text-ink">Copy is generated from your site</h2>
+      <p class="mt-2">Copy is built only from text found on the page you submit. If your page has little text, the pack may be short. If a detail is missing, we do not invent it. Check names, numbers and claims before publishing.</p>
+    </section>
+    <section>
+      <h2 class="text-lg font-semibold text-ink">Availability and changes</h2>
+      <p class="mt-2">The service is provided as is. We may change features or take the service offline for maintenance. If a pack build fails after payment, you can retry for free from your private link, or ask for a refund under our <a href="/refunds" class="link-underline font-medium text-blue hover:text-ink">refund policy</a>.</p>
+    </section>
+    <section>
+      <h2 class="text-lg font-semibold text-ink">Liability</h2>
+      <p class="mt-2">To the extent the law allows, our total liability for any claim about the service is limited to the amount you paid for the pack. We are not liable for lost profits, lost traffic, or decisions made by directory operators.</p>
+    </section>
+    <section>
+      <h2 class="text-lg font-semibold text-ink">Contact</h2>
+      <p class="mt-2">Questions about these terms? Use our <a href="/contact" class="link-underline font-medium text-blue hover:text-ink">contact page</a>.</p>
+    </section>
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Confirming payment | LaunchPack{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-xl px-4 py-14 sm:px-6 sm:py-20">
+  <div class="overflow-hidden rounded-[2px] border border-line border-t-4 border-t-blue bg-white p-6 sm:p-8">
+    {% if not order %}
+    <p class="eyebrow text-blue">Order lookup</p>
+    <h1 class="display mt-3 text-4xl text-ink sm:text-5xl">We could not find that order</h1>
+    <p class="mt-4 text-[15px] leading-relaxed text-ink/65">If you paid, check your receipt from Dodo Payments and contact us from the <a href="/contact" class="link-underline font-medium text-blue">contact page</a> with your payment ID.</p>
+    <a href="/" class="btn btn-primary mt-6 w-full text-sm sm:w-auto">Back to LaunchPack</a>
+
+    {% elif order.status == 'failed' %}
+    <p class="eyebrow text-blue">Payment failed</p>
+    <h1 class="display mt-3 text-4xl text-ink sm:text-5xl">Payment did not complete</h1>
+    <p class="mt-4 text-[15px] leading-relaxed text-ink/65">No pack was unlocked for this order. Go back to your preview and try again. You were not charged for a failed payment.</p>
+    <a href="/preview/{{ order.preview_id }}" class="btn btn-primary mt-6 w-full text-sm sm:w-auto">Try payment again</a>
+
+    {% else %}
+    <div class="flex items-center gap-4">
+      <span class="inline-block h-9 w-9 shrink-0 animate-spin border-[3px] border-line border-t-electric" aria-hidden="true"></span>
+      <div>
+        <p class="eyebrow text-blue">Step 2 of 2</p>
+        <h1 class="display mt-1.5 text-4xl text-ink sm:text-5xl">Confirming your payment&hellip;</h1>
+      </div>
+    </div>
+    <p id="status-text" class="mt-5 text-[15px] leading-relaxed text-ink/65">We are waiting for the payment confirmation from Dodo Payments. This page updates on its own. Do not close it.</p>
+    <div id="payment-failed" hidden class="mt-5 rounded-[2px] border border-red-300 bg-red-50 p-4 text-sm text-red-900">
+      <p class="font-semibold">Payment did not complete.</p>
+      <p class="mt-1">No pack was unlocked for this order. Go back to your preview and try again.</p>
+      <a href="{{ ('/preview/' ~ order.preview_id) if order else '/' }}" class="link-underline mt-3 inline-block text-sm font-medium text-blue">Back to preview &#8594;</a>
+    </div>
+    <p class="mt-6 text-xs leading-relaxed text-ink/45">If this takes more than a minute, keep this page open. Webhooks can take a few seconds.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+{% if order and order.status != 'failed' %}
+<script>
+(function () {
+  var orderId = {{ order_id|tojson }};
+  var failureBox = document.getElementById("payment-failed");
+  var statusText = document.getElementById("status-text");
+  async function poll() {
+    try {
+      var res = await fetch("/api/checkout/" + encodeURIComponent(orderId), { headers: { "Accept": "application/json" } });
+      if (res.ok) {
+        var data = await res.json();
+        if (data.status === "paid" && data.pack_url) {
+          window.location.href = data.pack_url;
+          return;
+        }
+        if (data.status === "failed") {
+          if (statusText) statusText.hidden = true;
+          if (failureBox) failureBox.hidden = false;
+          return;
+        }
+      }
+    } catch (e) {}
+    setTimeout(poll, 2500);
+  }
+  setTimeout(poll, 2000);
+})();
+</script>
+{% endif %}
+{% endblock %}

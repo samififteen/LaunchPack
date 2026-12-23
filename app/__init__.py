@@ -1,0 +1,1 @@
+"""LaunchPack application package."""

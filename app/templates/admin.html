@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Orders | LaunchPack Admin{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+  <div class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+    <div>
+      <p class="eyebrow text-blue">Admin / Orders</p>
+      <h1 class="display mt-2 text-4xl text-ink sm:text-5xl">Orders</h1>
+    </div>
+    <a href="/admin/orders.csv" class="btn btn-primary text-sm">Download CSV <span aria-hidden="true">&#8595;</span></a>
+  </div>
+
+  {% if orders %}
+  <div class="mt-7 overflow-x-auto rounded-[2px] border border-line bg-white">
+    <table class="min-w-full divide-y divide-line text-left text-sm">
+      <thead class="bg-mist">
+        <tr class="text-[11px] uppercase tracking-wide text-ink/50">
+          <th scope="col" class="whitespace-nowrap px-4 py-3 font-semibold">Order ID</th>
+          <th scope="col" class="whitespace-nowrap px-4 py-3 font-semibold">Date</th>
+          <th scope="col" class="whitespace-nowrap px-4 py-3 font-semibold">Amount</th>
+          <th scope="col" class="whitespace-nowrap px-4 py-3 font-semibold">Currency</th>
+          <th scope="col" class="whitespace-nowrap px-4 py-3 font-semibold">Status</th>
+          <th scope="col" class="whitespace-nowrap px-4 py-3 font-semibold">Pack</th>
+          <th scope="col" class="whitespace-nowrap px-4 py-3 font-semibold">Product URL</th>
+          <th scope="col" class="whitespace-nowrap px-4 py-3 font-semibold">Payment ID</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-line">
+        {% for order in orders %}
+        <tr>
+          <td class="mono whitespace-nowrap px-4 py-3.5 text-xs">{{ order.id }}</td>
+          <td class="whitespace-nowrap px-4 py-3.5 text-xs text-ink/50">{{ order.date or order.created_at }}</td>
+          <td class="whitespace-nowrap px-4 py-3.5 font-semibold">{{ order.amount or '—' }}</td>
+          <td class="px-4 py-3.5 text-xs text-ink/60">{{ order.currency or '—' }}</td>
+          <td class="whitespace-nowrap px-4 py-3.5"><span class="inline-block rounded-[2px] border border-line bg-mist px-2 py-0.5 text-[11px] font-medium">{{ order.status }}</span></td>
+          <td class="whitespace-nowrap px-4 py-3.5"><span class="inline-block rounded-[2px] border border-line bg-mist px-2 py-0.5 text-[11px] font-medium">{{ order.pack_status }}</span></td>
+          <td class="max-w-[220px] truncate px-4 py-3.5 text-xs text-ink/55">{{ order.url or '—' }}</td>
+          <td class="mono whitespace-nowrap px-4 py-3.5 text-[11px]">{{ order.payment_id or '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="mt-7 rounded-[2px] border border-line bg-white p-6 text-sm leading-relaxed text-ink/60">No orders yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

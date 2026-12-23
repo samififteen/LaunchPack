@@ -1,0 +1,283 @@
+{% extends "base.html" %}
+{% block title %}{{ pack.product_name }} — LaunchPack{% endblock %}
+
+{% block content %}
+{% set content = pack.content %}
+{% set brand = pack.brand %}
+<section class="relative overflow-hidden bg-blue text-white">
+  <div class="pointer-events-none absolute inset-0 bg-grid opacity-35" aria-hidden="true"></div>
+  <div class="relative mx-auto flex max-w-5xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:py-14">
+    <div class="min-w-0">
+      <span class="inline-block rounded-[2px] bg-white px-2.5 py-1 text-xs font-semibold text-blue">Your LaunchPack is ready</span>
+      <h1 class="display mt-5 break-words text-4xl text-white sm:text-6xl">{{ pack.product_name }}</h1>
+      <a href="{{ pack.url }}" target="_blank" rel="noopener noreferrer nofollow" class="mono link-underline mt-3 inline-block max-w-full break-all text-xs text-sky transition hover:text-white">{{ pack.url }}</a>
+    </div>
+    <a href="/pack/{{ token }}/download.zip" class="btn btn-white shrink-0 self-start text-sm sm:self-auto">
+      Download ZIP <span aria-hidden="true">&#8595;</span>
+    </a>
+  </div>
+</section>
+
+<section class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+  <article class="overflow-hidden rounded-[2px] border border-line bg-white">
+    <div class="border-b border-line bg-paper px-5 py-3.5 text-sm leading-relaxed text-ink/65 sm:px-8">
+      Keep this link private. Anyone with it can view your pack. All copy comes from text found on {{ pack.host }}. Check it before you submit it to any directory.
+    </div>
+
+    <!-- Brand + screenshot -->
+    <div class="grid border-b border-line lg:grid-cols-12">
+      <div class="border-b border-line p-5 sm:p-8 lg:col-span-7 lg:border-b-0 lg:border-r">
+        <p class="eyebrow text-blue">01 / Screenshot</p>
+        <h2 class="display mt-2 text-3xl text-ink sm:text-4xl">The site, at a glance.</h2>
+        <div class="mt-5 rounded-[2px] border border-line bg-ice p-2">
+          <img src="/pack/{{ token }}/screenshot" alt="Screenshot of {{ pack.product_name }}" class="h-auto w-full rounded-[2px]" loading="lazy">
+        </div>
+        <p class="mt-2.5 text-xs leading-relaxed text-ink/45">Desktop viewport screenshot from Context.dev. Included in the ZIP.</p>
+      </div>
+
+      <div class="space-y-7 p-5 sm:p-8 lg:col-span-5">
+        <div>
+          <p class="eyebrow text-blue">02 / Logo</p>
+          {% if brand.logo_light or brand.logo_dark or brand.icon_light or brand.favicon %}
+          <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            {% if brand.logo_light %}
+            <div class="flex min-h-[76px] items-center justify-center rounded-[2px] border border-line bg-mist p-3">
+              <img src="{{ brand.logo_light.url }}" alt="Logo for {{ pack.product_name }} on light background" class="max-h-12 w-auto max-w-full" loading="lazy" referrerpolicy="no-referrer">
+            </div>
+            {% endif %}
+            {% if brand.logo_dark %}
+            <div class="flex min-h-[76px] items-center justify-center rounded-[2px] border border-line bg-ink p-3">
+              <img src="{{ brand.logo_dark.url }}" alt="Logo for {{ pack.product_name }} on dark background" class="max-h-12 w-auto max-w-full" loading="lazy" referrerpolicy="no-referrer">
+            </div>
+            {% endif %}
+            {% if not brand.logo_light and not brand.logo_dark and brand.icon_light %}
+            <div class="flex min-h-[76px] items-center justify-center rounded-[2px] border border-line bg-mist p-3">
+              <img src="{{ brand.icon_light.url }}" alt="Icon for {{ pack.product_name }}" class="max-h-12 w-auto max-w-full" loading="lazy" referrerpolicy="no-referrer">
+            </div>
+            {% endif %}
+          </div>
+          {% else %}
+          <p class="mt-3 rounded-[2px] border border-line bg-mist px-3 py-2.5 text-sm text-ink/60">No logo was found on the site.</p>
+          {% endif %}
+        </div>
+
+        <div>
+          <p class="eyebrow text-blue">Brand colours</p>
+          {% if brand.colors.primary or brand.colors.background or brand.colors.text or brand.colors.palette %}
+          <div class="mt-3 flex flex-wrap gap-4">
+            {% for label, hex in [('Primary', brand.colors.primary), ('Background', brand.colors.background), ('Text', brand.colors.text)] %}
+              {% if hex %}
+              <div class="w-20">
+                <span class="block h-14 w-full rounded-[2px] border border-line" style="background-color: {{ hex }};"></span>
+                <span class="mono mt-1.5 block text-[10px] leading-tight">{{ hex }}</span>
+                <span class="mt-0.5 block text-[10px] uppercase tracking-wide text-ink/40">{{ label }}</span>
+              </div>
+              {% endif %}
+            {% endfor %}
+            {% for item in brand.colors.palette %}
+            <div class="w-20">
+              <span class="block h-14 w-full rounded-[2px] border border-line" style="background-color: {{ item.hex }};"></span>
+              <span class="mono mt-1.5 block text-[10px] leading-tight">{{ item.hex }}</span>
+              <span class="mt-0.5 block truncate text-[10px] uppercase tracking-wide text-ink/40">{{ item.name or 'Palette' }}</span>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p class="mt-3 rounded-[2px] border border-line bg-mist px-3 py-2.5 text-sm text-ink/60">No brand colours were found on the site.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Taglines -->
+    <section class="border-b border-line p-5 sm:p-8">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-line pb-4">
+        <div>
+          <p class="eyebrow text-blue">03 / Taglines</p>
+          <h2 class="display mt-2 text-3xl text-ink sm:text-4xl">Pick one. Copy it.</h2>
+        </div>
+        <p class="text-xs text-ink/45">Each under 60 characters</p>
+      </div>
+      <ul>
+        {% for tagline in content.taglines %}
+        <li class="flex flex-col gap-3 border-b border-line py-4 last:border-b-0 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex min-w-0 items-baseline gap-3">
+            <span class="mono shrink-0 text-[11px] text-blue">{{ "%02d"|format(loop.index) }}</span>
+            <div class="min-w-0">
+              <p id="tagline-{{ loop.index0 }}" class="break-words text-lg font-medium leading-snug sm:text-xl">{{ tagline }}</p>
+              <p class="mono mt-1 text-[10px] uppercase tracking-[0.08em] text-ink/40">{{ tagline|length }} characters</p>
+            </div>
+          </div>
+          <button type="button" class="copy-btn btn btn-ghost btn-sm shrink-0 self-start sm:self-auto" data-copy-target="tagline-{{ loop.index0 }}">Copy</button>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <!-- Descriptions -->
+    <section class="border-b border-line p-5 sm:p-8">
+      <div class="border-b border-line pb-4">
+        <p class="eyebrow text-blue">04 / Descriptions</p>
+        <h2 class="display mt-2 text-3xl text-ink sm:text-4xl">Three lengths, same facts.</h2>
+      </div>
+      <div class="mt-5 space-y-4">
+        <div class="overflow-hidden rounded-[2px] border border-line bg-mist">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-white px-4 py-2.5">
+            <div class="flex flex-wrap items-center gap-3">
+              <h3 class="text-sm font-semibold">Short / max 50</h3>
+              <span class="mono text-[10px] uppercase tracking-[0.08em] text-ink/40">{{ content.descriptions.short_50|length }} chars</span>
+            </div>
+            <button type="button" class="copy-btn btn btn-ghost btn-sm" data-copy-target="desc-50">Copy</button>
+          </div>
+          <p id="desc-50" class="break-words p-4 text-base leading-relaxed">{{ content.descriptions.short_50 }}</p>
+        </div>
+
+        <div class="overflow-hidden rounded-[2px] border border-line bg-mist">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-white px-4 py-2.5">
+            <div class="flex flex-wrap items-center gap-3">
+              <h3 class="text-sm font-semibold">Medium / max 150</h3>
+              <span class="mono text-[10px] uppercase tracking-[0.08em] text-ink/40">{{ content.descriptions.medium_150|length }} chars</span>
+            </div>
+            <button type="button" class="copy-btn btn btn-ghost btn-sm" data-copy-target="desc-150">Copy</button>
+          </div>
+          <p id="desc-150" class="break-words p-4 text-base leading-relaxed">{{ content.descriptions.medium_150 }}</p>
+        </div>
+
+        <div class="overflow-hidden rounded-[2px] border border-line bg-mist">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-white px-4 py-2.5">
+            <div class="flex flex-wrap items-center gap-3">
+              <h3 class="text-sm font-semibold">Long / max 500</h3>
+              <span class="mono text-[10px] uppercase tracking-[0.08em] text-ink/40">{{ content.descriptions.long_500|length }} chars</span>
+            </div>
+            <button type="button" class="copy-btn btn btn-ghost btn-sm" data-copy-target="desc-500">Copy</button>
+          </div>
+          <p id="desc-500" class="break-words p-4 text-base leading-relaxed">{{ content.descriptions.long_500 }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories + tags -->
+    <div class="grid border-b border-line lg:grid-cols-2">
+      <section class="border-b border-line p-5 sm:p-8 lg:border-b-0 lg:border-r">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="eyebrow text-blue">05 / Categories</p>
+            <h2 class="display mt-2 text-3xl text-ink">Suggested categories</h2>
+          </div>
+          <button type="button" class="copy-btn btn btn-ghost btn-sm" data-copy-target="categories-copy">Copy all</button>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          {% for category in content.categories %}
+          <span class="rounded-[2px] border border-line bg-paper px-2.5 py-1 text-sm font-medium">{{ category }}</span>
+          {% endfor %}
+        </div>
+        <span id="categories-copy" class="hidden">{{ content.categories|join(', ') }}</span>
+      </section>
+
+      <section class="p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="eyebrow text-blue">06 / Tags</p>
+            <h2 class="display mt-2 text-3xl text-ink">Suggested tags</h2>
+          </div>
+          <button type="button" class="copy-btn btn btn-ghost btn-sm" data-copy-target="tags-copy">Copy all</button>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          {% for tag in content.tags %}
+          <span class="rounded-[2px] border border-line bg-mist px-2.5 py-1 text-sm text-ink/70">#{{ tag }}</span>
+          {% endfor %}
+        </div>
+        <span id="tags-copy" class="hidden">{{ content.tags|join(', ') }}</span>
+      </section>
+    </div>
+
+    <!-- Maker comment -->
+    <section class="border-b border-line p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="eyebrow text-blue">07 / First comment</p>
+          <h2 class="display mt-2 text-3xl text-ink sm:text-4xl">Maker's first comment</h2>
+        </div>
+        <button type="button" class="copy-btn btn btn-ghost btn-sm" data-copy-target="first-comment">Copy</button>
+      </div>
+      <p id="first-comment" class="mt-4 whitespace-pre-line break-words border-l-2 border-electric bg-paper py-3 pl-4 pr-3 text-base leading-relaxed sm:text-lg">{{ content.first_comment }}</p>
+    </section>
+
+    <!-- Checklist -->
+    <section class="border-b border-line p-5 sm:p-8">
+      <p class="eyebrow text-blue">08 / Checklist</p>
+      <h2 class="display mt-2 text-3xl text-ink sm:text-4xl">Submission checklist</h2>
+      {% if pack.checklist.configured %}
+      <p class="mt-3 text-sm text-ink/60">Read from <span class="mono text-xs">directories.json</span>. Work through each directory in order.</p>
+      <div class="mt-5 space-y-4">
+        {% for entry in pack.checklist.entries %}
+        <div class="rounded-[2px] border border-line bg-mist p-4 sm:p-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-base font-semibold sm:text-lg">{{ entry.name }}</h3>
+            {% if entry.category %}<span class="rounded-[2px] border border-line bg-white px-2 py-0.5 text-[10px] uppercase tracking-wide text-ink/60">{{ entry.category }}</span>{% endif %}
+          </div>
+          <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium">
+            {% if entry.url %}<a href="{{ entry.url }}" target="_blank" rel="noopener noreferrer nofollow" class="link-underline text-blue hover:text-ink">Directory site</a>{% endif %}
+            {% if entry.submit_url %}<a href="{{ entry.submit_url }}" target="_blank" rel="noopener noreferrer nofollow" class="link-underline text-blue hover:text-ink">Open submission page</a>{% endif %}
+          </div>
+          {% if entry.notes %}<p class="mt-2 text-sm text-ink/60">{{ entry.notes }}</p>{% endif %}
+          <ol class="mt-3 space-y-2.5">
+            {% for step in entry.steps %}
+            <li class="flex items-start gap-3 text-sm">
+              <span class="mono mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border border-line bg-white text-[10px] font-medium">{{ loop.index }}</span>
+              <span>{{ step }}</span>
+            </li>
+            {% endfor %}
+          </ol>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="mt-4 rounded-[2px] border border-line bg-mist px-4 py-3 text-sm leading-relaxed text-ink/65">{{ pack.checklist.message }}</p>
+      {% endif %}
+    </section>
+
+    <!-- Footer -->
+    <footer class="flex flex-col items-start justify-between gap-4 bg-mist p-5 sm:flex-row sm:items-center sm:p-8">
+      <p class="text-xs leading-relaxed text-ink/45">Generated {{ pack.generated_at }} / <a href="/privacy" class="link-underline hover:text-blue">Privacy</a></p>
+      <a href="/pack/{{ token }}/download.zip" class="btn btn-primary w-full text-sm sm:w-auto">Download ZIP <span aria-hidden="true">&#8595;</span></a>
+    </footer>
+  </article>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    }
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.focus();
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(area);
+    return ok;
+  }
+  document.addEventListener("click", async function (event) {
+    var button = event.target.closest(".copy-btn");
+    if (!button) return;
+    var target = document.getElementById(button.dataset.copyTarget);
+    if (!target) return;
+    var label = button.dataset.label || button.textContent;
+    button.dataset.label = label;
+    var text = target.innerText || target.textContent || "";
+    var ok = await copyText(text.trim());
+    button.textContent = ok ? "Copied!" : "Copy failed";
+    setTimeout(function () { button.textContent = label; }, 1600);
+  });
+})();
+</script>
+{% endblock %}

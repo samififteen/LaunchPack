@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Refund policy | LaunchPack{% endblock %}
+
+{% block content %}
+<article class="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-16">
+  <header class="border-b border-line pb-6">
+    <p class="eyebrow text-blue">Legal / Refunds</p>
+    <h1 class="display mt-3 text-4xl text-ink sm:text-6xl">Refund policy</h1>
+    <p class="mt-3 text-xs leading-relaxed text-ink/45">Last updated: 23 December 2026</p>
+  </header>
+
+  <div class="mt-8 space-y-8 text-[15px] leading-relaxed text-ink/70 sm:text-base">
+    <section>
+      <h2 class="text-lg font-semibold text-ink">Try before you pay</h2>
+      <p class="mt-2">The free preview shows your product name and one tagline before you pay. The full pack is a digital product delivered through a private link as soon as payment is confirmed.</p>
+    </section>
+    <section>
+      <h2 class="text-lg font-semibold text-ink">If the pack does not build</h2>
+      <p class="mt-2">Your payment is recorded first. If the pack build fails, your private link shows a button to try again. Retries are free, and a retry never creates a second charge or order. If a retry still fails, ask us for a full refund.</p>
+    </section>
+    <section>
+      <h2 class="text-lg font-semibold text-ink">Other refunds</h2>
+      <p class="mt-2">Because the pack is delivered instantly, we do not normally refund a pack that was delivered as described. If something went wrong, contact us and we will look at your case. This policy does not limit any refund rights that the law where you live gives you.</p>
+    </section>
+    <section>
+      <h2 class="text-lg font-semibold text-ink">How to request a refund</h2>
+      <p class="mt-2">Use the <a href="/contact" class="link-underline font-medium text-blue hover:text-ink">contact page</a> and include your order ID (on your pack page) and your Dodo Payments payment ID or receipt. Dodo Payments handles the refund as merchant of record and sends it back to the original payment method. The time it takes depends on your bank or payment method.</p>
+    </section>
+    <section>
+      <h2 class="text-lg font-semibold text-ink">Duplicate charges</h2>
+      <p class="mt-2">A repeated payment webhook for the same payment never creates a second order or a second pack. If you see an unexpected duplicate charge, contact us and we will arrange a refund for the duplicate.</p>
+    </section>
+  </div>
+</article>
+{% endblock %}

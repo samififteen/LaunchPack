@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}LaunchPack{% endblock %}</title>
+  <meta name="description" content="{% block description %}Turn your product URL into a ready-to-post launch directory submission pack.{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#06091A",
+            navy: "#06091A",
+            blue: "#0A22AE",
+            electric: "#2438FF",
+            ice: "#EEF0F7",
+            mist: "#F6F8FF",
+            paper: "#F1F4FF",
+            sky: "#A9BCFF",
+            line: "#D5DAEA",
+            lemon: "#A9BCFF"
+          },
+          fontFamily: {
+            sans: ['"Instrument Sans"', '"Helvetica Neue"', "Arial", "sans-serif"],
+            mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { color-scheme: light; }
+    html { background: #EEF0F7; }
+    body { font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif; }
+    .display { font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif; font-weight: 600; letter-spacing: -0.045em; line-height: 0.98; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .eyebrow { font-size: .6875rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+    .locked-blur { filter: blur(6px); user-select: none; pointer-events: none; }
+    a:focus-visible, button:focus-visible, input:focus-visible, canvas:focus-visible {
+      outline: 2px solid #2438FF;
+      outline-offset: 2px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      border-radius: 2px;
+      padding: .85rem 1.35rem;
+      font-weight: 600;
+      line-height: 1.1;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color .15s ease, color .15s ease, transform .15s ease, border-color .15s ease;
+    }
+    .btn::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      flex: none;
+      display: inline-block;
+      background: currentColor;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary { background: #06091A; color: #ffffff; }
+    .btn-primary:hover { background: #2438FF; }
+    .btn-blue { background: #2438FF; color: #ffffff; }
+    .btn-blue:hover { background: #0A22AE; }
+    .btn-white { background: #ffffff; color: #06091A; }
+    .btn-white:hover { background: #F1F4FF; }
+    .btn-ghost { background: #ffffff; color: #06091A; border: 1px solid #D5DAEA; }
+    .btn-ghost:hover { border-color: #06091A; background: #F6F8FF; }
+    .btn-sm { padding: .48rem .85rem; font-size: .78rem; }
+    .btn-sm::before { width: 5px; height: 5px; }
+    .link-underline { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .bg-grid {
+      background-image: linear-gradient(rgba(169, 188, 255, .09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(169, 188, 255, .09) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .bg-dots {
+      background-image: radial-gradient(rgba(169, 188, 255, .24) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+  </style>
+</head>
+<body class="flex min-h-screen flex-col bg-ice text-ink antialiased selection:bg-electric selection:text-white">
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-blue text-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3.5 sm:px-8">
+      <a href="/" class="flex items-center gap-2.5">
+        <svg viewBox="0 0 24 24" class="h-7 w-7 text-white" aria-hidden="true" fill="none">
+          <path d="M12 2.2 20.6 7v10L12 21.8 3.4 17V7L12 2.2Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M3.6 7.1 12 12l8.4-4.9M12 12v9.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+        </svg>
+        <span class="text-[1.2rem] font-semibold tracking-[-0.035em]">LaunchPack</span>
+      </a>
+      <nav class="hidden items-center gap-7 text-sm font-medium text-white/80 md:flex">
+        <a href="/#launchpad" class="transition hover:text-white">3D launch pad</a>
+        <a href="/#how" class="transition hover:text-white">How it works</a>
+        <a href="/#sample" class="transition hover:text-white">Sample pack</a>
+      </nav>
+      <a href="/" class="btn btn-white btn-sm">Get a pack</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="bg-ink text-white">
+    <div class="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-10 sm:px-8 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-sm">
+        <a href="/" class="flex items-center gap-2.5">
+          <svg viewBox="0 0 24 24" class="h-7 w-7 text-white" aria-hidden="true" fill="none">
+            <path d="M12 2.2 20.6 7v10L12 21.8 3.4 17V7L12 2.2Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M3.6 7.1 12 12l8.4-4.9M12 12v9.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+          <span class="text-[1.2rem] font-semibold tracking-[-0.035em]">LaunchPack</span>
+        </a>
+        <p class="mt-3 text-sm leading-relaxed text-white/55">One URL in. A full launch kit out. Copy, brand assets, screenshot and a checklist for indie founders.</p>
+      </div>
+      <div class="flex flex-wrap gap-x-12 gap-y-6 text-sm">
+        <div class="flex flex-col gap-2.5 text-white/70">
+          <span class="eyebrow text-sky">Explore</span>
+          <a href="/#launchpad" class="transition hover:text-white">3D launch pad</a>
+          <a href="/#how" class="transition hover:text-white">How it works</a>
+          <a href="/#sample" class="transition hover:text-white">Sample pack</a>
+        </div>
+        <div class="flex flex-col gap-2.5 text-white/70">
+          <span class="eyebrow text-sky">More</span>
+          <a href="/privacy" class="transition hover:text-white">Privacy</a>
+          <a href="/terms" class="transition hover:text-white">Terms</a>
+          <a href="/refunds" class="transition hover:text-white">Refunds</a>
+          <a href="/contact" class="transition hover:text-white">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-4 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <span>&copy; {{ year }} LaunchPack</span>
+        <span class="mono text-[10px] uppercase tracking-[0.12em]">Built for indie founders / LaunchPad 3D</span>
+      </div>
+    </div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

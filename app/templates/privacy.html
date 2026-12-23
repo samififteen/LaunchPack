@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Privacy policy | LaunchPack{% endblock %}
+
+{% block content %}
+<article class="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-16">
+  <header class="border-b border-line pb-6">
+    <p class="eyebrow text-blue">Legal / Privacy</p>
+    <h1 class="display mt-3 text-4xl text-ink sm:text-6xl">Privacy policy</h1>
+    <p class="mt-3 text-xs leading-relaxed text-ink/45">Last updated: 23 December 2026</p>
+  </header>
+
+  <div class="mt-8 space-y-8 text-[15px] leading-relaxed text-ink/70 sm:text-base">
+    <section>
+      <h2 class="text-lg font-semibold text-ink">What this service does</h2>
+      <p class="mt-2">LaunchPack reads a public product page that you submit and creates sample copy, brand assets and a screenshot for launch directories. You do not need an account to use it.</p>
+    </section>
+    <section>
+      <h2 class="text-lg font-semibold text-ink">Data we collect</h2>
+      <ul class="mt-2 list-disc space-y-1 pl-5 marker:text-blue">
+        <li>The product URL you submit, its public page text, and the preview and pack generated from it.</li>
+        <li>Order details: order ID, date, amount, currency, payment ID and payment status.</li>
+        <li>A hashed form of your IP address for rate limiting and abuse prevention.</li>
+        <li>Basic server logs such as request time, path and response code.</li>
+      </ul>
+    </section>
+    <section>
+      <h2 class="text-lg font-semibold text-ink">How we use it</h2>
+      <p class="mt-2">We use this data to create your preview and pack, confirm payments, keep a record of orders for accounting and refunds, and stop abuse of the free preview. We do not sell your data or send marketing email.</p>
+    </section>
+    <section>
+      <h2 class="text-lg font-semibold text-ink">Service providers</h2>
+      <ul class="mt-2 list-disc space-y-1 pl-5 marker:text-blue">
+        <li><strong>Context.dev</strong> reads your page, captures the screenshot and looks up logo and colours.</li>
+        <li><strong>Dodo Payments</strong> handles checkout, payment methods and receipts as the merchant of record. Card details never reach our server.</li>
+        <li><strong>Our LLM provider</strong> (for example Groq or OpenAI, depending on server setup) receives the page text excerpt to write the copy. When the server uses the local rules mode, no LLM provider is called.</li>
+        <li><strong>MongoDB Atlas</strong> stores previews, packs and order records.</li>
+        <li><strong>Render</strong> hosts the application.</li>
+      </ul>
+    </section>
+    <section>
+      <h2 class="text-lg font-semibold text-ink">Private links</h2>
+      <p class="mt-2">Every pack has a long random link. Everyone with the link can open the pack, so do not share it publicly. Contact us if you want your pack and order record deleted.</p>
+    </section>
+    <section>
+      <h2 class="text-lg font-semibold text-ink">Retention</h2>
+      <p class="mt-2">We keep preview and pack data and order records while we operate the service. Order records may be kept longer where bookkeeping or tax rules require it. You can ask us to delete your pack data using our <a href="/contact" class="link-underline font-medium text-blue hover:text-ink">contact page</a>.</p>
+    </section>
+    <section>
+      <h2 class="text-lg font-semibold text-ink">Cookies</h2>
+      <p class="mt-2">LaunchPack does not set tracking cookies. Checkout pages run on Dodo Payments and follow the Dodo Payments privacy policy.</p>
+    </section>
+    <section>
+      <h2 class="text-lg font-semibold text-ink">Your rights</h2>
+      <p class="mt-2">You can ask for a copy of your data, a correction, or deletion. Use the <a href="/contact" class="link-underline font-medium text-blue hover:text-ink">contact page</a> and include your pack link or order ID if you have one. You can also contact your local data protection authority.</p>
+    </section>
+  </div>
+</article>
+{% endblock %}
