@@ -69,7 +69,8 @@ LaunchPack/
 │   ├── pack.py            # Facts, brand cleanup, checklist, pack markdown
 │   └── templates/         # Jinja + Tailwind CDN pages, Three.js 3D landing (mobile friendly)
 ├── scripts/
-│   └── setup_dodo_test.py # Creates the $8 test product + webhook, writes .env
+│   ├── setup_dodo_test.py # Creates the $8 test product + webhook, writes .env
+│   └── setup_dodo_live.py # Creates the $8 live product + webhook, writes .env
 ├── tests/                 # 79 pytest tests covering every flow step
 ├── directories.json       # Empty template entry; add your real directories
 ├── .env.example
@@ -194,7 +195,25 @@ Manual dashboard setup:
 5. Run a test purchase from the preview page using a Dodo test card from <https://docs.dodopayments.com/miscellaneous/testing-process>: `4242 4242 4242 4242`, expiry `06/32`, CVV `123`. Test credentials work only in test mode.
 6. Confirm the order appears in `/admin` and `/admin/orders.csv` after you log in with `ADMIN_PASSWORD`.
 
-When you go live, create a live API key (`dodo_live_...`), set `DODO_PAYMENTS_ENVIRONMENT=live_mode`, use the live product ID if it differs, and register a live webhook endpoint with its own signing secret. Test and live keys work only against their matching host.
+#### Go live checklist
+
+1. Complete Dodo account verification: Website Verification, identity KYC, bank verification (and business KYB for a registered entity). Live payments stay blocked until these are approved.
+2. Add every domain you sell from in **Settings → Website approval**. Current domains: `launchpack.creepers.lol`, `launchpack.fluxcast.dev`, and `launchpack-8lqu.onrender.com`.
+3. Set `MONGODB_URI` on Render so paid orders and packs survive restarts and free-instance sleep.
+4. In **Developer → API Keys** (live mode), create a live key (`dodo_live_...`) with:
+   - **Checkout sessions — Write**
+   - **Products — Write** (needed by the setup script to create the $8 live product)
+   - **Webhooks — Write** (needed by the setup script to create the live webhook)
+   - Everything else — **None**
+5. Put the live key in `.env` as `DODO_PAYMENTS_API_KEY`, then run:
+
+   ```bash
+   .venv/Scripts/python.exe scripts/setup_dodo_live.py --webhook-url https://launchpack.creepers.lol/webhooks/dodo
+   ```
+
+   The script creates the live $8 USD one-time product, registers the live webhook for `payment.succeeded` and `payment.failed`, and writes the live values to `.env` without printing secrets.
+6. Copy `DODO_PAYMENTS_API_KEY`, `DODO_PAYMENTS_PRODUCT_ID` and `DODO_PAYMENTS_WEBHOOK_KEY` to Render, set `DODO_PAYMENTS_ENVIRONMENT=live_mode` and `APP_BASE_URL=https://launchpack.creepers.lol`, then redeploy.
+7. Test a live purchase and confirm the order in `/admin` and the Dodo live dashboard. Test and live keys work only against their matching host.
 
 ### 4. LLM provider
 
